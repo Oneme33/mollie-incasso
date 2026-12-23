@@ -1,5 +1,7 @@
 # Testrapport — Mollie Incasso 1.0.3
 
+**Nederlands** · [English](TESTING.en.md)
+
 Lokaal uitgevoerd op 13 en 14 oktober 2026: PHP 8.2.29, WordPress 6.8.1, bestaande Docker MySQL/InnoDB. Geen live geld, echte incasso of echte klantmail gebruikt. Dit rapport is geen productiecertificering.
 
 ## Wat daadwerkelijk is gecontroleerd
