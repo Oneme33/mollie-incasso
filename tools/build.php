@@ -5,7 +5,7 @@ date_default_timezone_set('UTC');
 if (PHP_VERSION_ID < 80200 || !class_exists(ZipArchive::class)) { throw new RuntimeException('PHP 8.2+ and ext-zip required.'); }
 $root = dirname(__DIR__);
 $composer = $argv[1] ?? 'composer';
-$out = $argv[2] ?? $root.'/dist/mollie-incasso-1.0.2.zip';
+$out = $argv[2] ?? $root.'/dist/mollie-incasso-1.0.3.zip';
 $build = $root.'/.build';
 function run(array $args, string $cwd): void {
     $process = proc_open(implode(' ',array_map('escapeshellarg',$args)),[0=>STDIN,1=>STDOUT,2=>STDERR],$pipes,$cwd);
@@ -30,7 +30,7 @@ if (!is_file($ca) || class_exists('Mollie\\Api\\MollieApiClient',false)) { throw
 if (!is_dir(dirname($out))) { mkdir(dirname($out),0755,true); }
 $zip = new ZipArchive();$zip->open($out,ZipArchive::CREATE|ZipArchive::OVERWRITE);
 $files=[];
-foreach(['mollie-incasso.php','uninstall.php','README.md','TESTING.md','LICENSE','src','assets','languages','dependencies'] as $entry){
+foreach(['mollie-incasso.php','uninstall.php','README.md','README.en.md','TESTING.md','TESTING.en.md','LICENSE','src','assets','languages','dependencies'] as $entry){
     $path=$root.'/'.$entry;if(!file_exists($path)){throw new RuntimeException('Missing release file: '.$entry);}
     if(is_file($path)){$files[$entry]=$path;continue;}
     foreach(new RecursiveIteratorIterator(new RecursiveDirectoryIterator($path,FilesystemIterator::SKIP_DOTS)) as $file){if($file->isFile()&&!$file->isLink()){$files[substr($file->getPathname(),strlen($root)+1)]=$file->getPathname();}}
